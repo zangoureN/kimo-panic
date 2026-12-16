@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111b22">
+    <link rel="icon" type="image/png" href="./favicon.png">
+    <title>KIMO PANIC</title>
+    <script type="module" crossorigin src="./assets/index-z2pZ3fPZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-LzQj2utM.css">
+  </head>
+  <body>
+    <main id="stage" aria-label="KIMO PANIC">
+      <div id="canvas" aria-hidden="true"></div>
+      <section id="menu" class="screen" aria-labelledby="title">
+        <div class="menu-panel">
+          <div class="plate"><i class="lamp"></i> ARCADE DE MAINTENANCE</div>
+          <h1 id="title"><span>KIMO <strong>PANIC</strong></span></h1>
+          <p id="menu-slogan" class="slogan">Tout fonctionnait avant son intervention.</p>
+          <div class="menu-actions">
+            <button id="play" class="primary" type="button" disabled><span aria-hidden="true">▶</span> Jouer</button>
+            <button id="open-collection" class="secondary" type="button" disabled>Succès et anecdotes</button>
+          </div>
+          <nav class="menu-tools" aria-label="Informations et réglages">
+            <button type="button" class="secondary" data-utility="options">Options</button>
+            <button type="button" class="secondary" data-utility="help">Aide rapide</button>
+            <button type="button" class="secondary" data-utility="credits">Crédits</button>
+          </nav>
+          <div class="menu-record"><span>Record historique V0.4 / V0.5A</span><strong id="menu-record">0</strong></div>
+          <div class="settings" aria-label="Réglages rapides">
+            <button type="button" class="secondary" data-sound aria-pressed="false">Son</button>
+            <button type="button" class="secondary" data-motion aria-pressed="false">Effets réduits</button>
+            <button type="button" class="secondary" data-cameos aria-pressed="true">Caméos</button>
+          </div>
+        </div>
+        <div class="controls"><span class="release">V0.6 · First Shift</span><kbd>ZQSD</kbd> <kbd>WASD</kbd> <kbd>↑ ← ↓ →</kbd> Se déplacer <span>·</span> <kbd>E</kbd> Intervention <span>·</span> Attaque automatique</div>
+      </section>
+      <section id="facility-select" class="screen overlay" role="dialog" aria-modal="true" aria-labelledby="facility-title" hidden>
+        <div class="panel facility-panel">
+          <header class="collection-header">
+            <h2 id="facility-title">Choisir une installation</h2>
+            <button id="close-facility" class="secondary" type="button">Retour au menu</button>
+          </header>
+          <div id="facility-options" class="facility-options"></div>
+        </div>
+      </section>
+      <header id="hud" hidden>
+        <div class="wordmark">KIMO <strong>PANIC</strong></div>
+        <div class="health">
+          <div><span>Vie</span><strong id="health-value">100 PV</strong></div>
+          <progress id="health-bar" aria-label="Points de vie" max="100" value="100"></progress>
+        </div>
+        <div class="stat"><span>Score</span><strong id="score">0</strong></div>
+        <div class="stat"><span>Durée</span><strong id="time">00:00</strong></div>
+        <div class="stat"><span>Neutralisés</span><strong id="kills">0</strong></div>
+        <div class="risk" id="risk">
+          <div><span>Catastrophe</span><strong id="risk-percent">0 %</strong></div>
+          <progress id="risk-bar" aria-label="Indice de catastrophe" max="100" value="0"></progress>
+          <span id="risk-state">Fonctionnement normal</span>
+        </div>
+        <button id="pause" class="secondary" type="button"><span aria-hidden="true">Ⅱ</span> Pause <kbd>Échap</kbd></button>
+        <div class="experience">
+          <strong id="level">Niv. 1</strong>
+          <progress id="xp-bar" aria-label="Expérience" max="12" value="0"></progress>
+          <span id="xp-count">0 / 12 XP</span>
+        </div>
+        <div id="meltdown" class="meltdown">
+          <strong>Meltdown</strong>
+          <progress id="meltdown-bar" aria-label="Charge Meltdown" max="100" value="0"></progress>
+          <span id="meltdown-status">0 %</span>
+        </div>
+        <div id="weapons" aria-label="Armes acquises"></div>
+        <div id="sector" class="sector" aria-label="Secteur actuel"></div>
+      </header>
+      <div id="boss-bars" class="boss-bars" hidden></div>
+      <aside id="operation" class="operation" hidden aria-label="Activité de l’installation">
+        <p id="emergency-status" hidden></p>
+        <div id="mission" hidden>
+          <div class="mission-line"><strong id="mission-name"></strong><span id="mission-clock"></span></div>
+          <div id="mission-guide"></div>
+          <progress id="mission-bar" aria-label="Progression du maintien E" max="1" value="0"></progress>
+        </div>
+        <p id="active-event" hidden></p>
+        <p id="incident-status" hidden></p>
+      </aside>
+      <div id="combo" class="combo" hidden><strong id="combo-count"></strong><span id="combo-title"></span></div>
+      <div id="banner" class="banner" role="status" hidden><strong id="banner-title"></strong><span id="banner-detail"></span></div>
+      <aside id="crew-chatter" class="crew-chatter" role="status" aria-label="Caméo de l’atelier" hidden></aside>
+      <section id="paused" class="screen overlay" aria-labelledby="pause-title" hidden>
+        <div class="panel profile">
+          <h2 id="pause-title">En pause</h2>
+          <div id="character-profile" class="character-profile"></div>
+          <button id="resume" class="primary" type="button">Reprendre</button>
+          <div class="settings">
+            <button type="button" class="secondary" data-utility="options">Options</button>
+            <button type="button" class="secondary" data-utility="help">Aide rapide</button>
+            <button type="button" class="secondary" data-sound aria-pressed="false">Son</button>
+            <button type="button" class="secondary" data-motion aria-pressed="false">Effets réduits</button>
+            <button type="button" class="secondary" data-cameos aria-pressed="true">Caméos</button>
+          </div>
+        </div>
+      </section>
+      <section id="upgrade" class="screen overlay" role="dialog" aria-modal="true" aria-labelledby="upgrade-title" hidden>
+        <div class="upgrade-panel">
+          <p id="upgrade-level" class="plate"></p>
+          <h2 id="upgrade-title">Choisissez une amélioration</h2>
+          <p class="upgrade-keys"><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> ou sélectionnez une carte</p>
+          <div id="upgrade-options" class="upgrade-options"></div>
+        </div>
+      </section>
+      <section id="result" class="screen overlay" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
+        <div class="panel report">
+          <p class="plate"><i class="lamp"></i> INTERVENTION INTERROMPUE</p>
+          <h2 id="result-title">Rapport d’intervention</h2>
+          <div class="report-summary">
+          <figure id="report-illustration"><figcaption class="quote">« J’ai touché à rien ! »</figcaption></figure>
+          <div class="report-main">
+          <p id="final-facility" class="final-facility"></p>
+          <strong id="final-title"></strong>
+          <div class="final-score"><span>Score final</span><strong id="final-score">0</strong></div>
+          <dl>
+            <div><dt>Durée</dt><dd id="final-time">00:00</dd></div>
+            <div><dt>Ennemis neutralisés</dt><dd id="final-kills">0</dd></div>
+            <div><dt>Niveau</dt><dd id="final-level">1</dd></div>
+            <div><dt id="record-label">Record local</dt><dd id="final-record">0</dd></div>
+          </dl>
+          <p id="final-bosses" class="boss-result"></p>
+          <p id="report-achievements"></p>
+          </div>
+          </div>
+          <div class="actions">
+            <button id="retry" class="primary" type="button">Rejouer</button>
+            <button id="back" class="secondary" type="button">Menu</button>
+            <button id="toggle-report" class="secondary" type="button" aria-controls="report-detail" aria-expanded="false">Détails de l’intervention</button>
+          </div>
+          <div id="report-detail" hidden>
+          <div class="report-rating">
+            <h3>Détail de l’intervention</h3>
+            <span>Satisfaction client <b id="final-satisfaction"></b></span>
+          </div>
+          <dl id="protocol-metrics" class="protocol-metrics">
+            <div><dt>Interventions réussies</dt><dd id="metric-interventions">0</dd></div>
+            <div><dt>Interventions ratées</dt><dd id="metric-failures">0</dd></div>
+            <div><dt>Blackouts déclenchés</dt><dd id="metric-blackouts">0</dd></div>
+            <div><dt>Surmontés par survie</dt><dd id="metric-survived">0</dd></div>
+            <div><dt>Rétablis en avance</dt><dd id="metric-restored">0</dd></div>
+            <div><dt>Cafés récupérés</dt><dd id="metric-coffees">0</dd></div>
+            <div><dt>Événements rencontrés</dt><dd id="metric-events">0</dd></div>
+          </dl>
+          <dl id="meltdown-report" class="protocol-metrics" aria-label="Bilan Meltdown"></dl>
+          <p id="rare-report" class="final-encounters" hidden></p>
+          <div id="tool-report" class="tool-report"></div>
+          <div id="final-encounters" class="final-encounters"></div>
+          <ul id="boss-log" class="final-encounters" aria-label="Instances de boss" hidden></ul>
+          <section id="crew-report" class="crew-report" aria-label="Collègues et découvertes" hidden></section>
+          </div>
+        </div>
+      </section>
+      <section id="collection" class="screen overlay" role="dialog" aria-modal="true" aria-labelledby="collection-title" hidden>
+        <div class="panel crew-collection">
+          <header class="collection-header">
+            <h2 id="collection-title">Succès et anecdotes</h2>
+            <button id="close-collection" class="secondary" type="button">Retour au menu</button>
+          </header>
+          <div id="collection-body" class="collection-body"></div>
+        </div>
+      </section>
+      <section id="cameo-overlay" class="screen overlay" role="dialog" aria-modal="true" aria-labelledby="cameo-title" hidden>
+        <div class="cameo-panel">
+          <div id="cameo-hero" class="cameo-hero"></div>
+          <div class="cameo-copy">
+            <p id="cameo-speaker" class="plate"></p>
+            <h2 id="cameo-title"></h2>
+            <blockquote id="cameo-quote"></blockquote>
+            <p id="cameo-story" hidden></p>
+            <button id="close-cameo" class="secondary" type="button">Passer (Échap)</button>
+          </div>
+        </div>
+      </section>
+      <section id="utility" class="screen overlay" role="dialog" aria-modal="true" aria-labelledby="utility-title" hidden>
+        <div class="panel utility-panel">
+          <header class="collection-header">
+            <h2 id="utility-title">Options</h2>
+            <button id="close-utility" class="secondary" type="button">Retour <kbd>Échap</kbd></button>
+          </header>
+          <div data-pane="options">
+            <div class="settings">
+              <button type="button" class="secondary" data-sound aria-pressed="false">Son</button>
+              <button type="button" class="secondary" data-motion aria-pressed="false">Effets réduits</button>
+              <button type="button" class="secondary" data-cameos aria-pressed="true">Caméos</button>
+            </div>
+            <div id="sound-mixer" aria-label="Mixeur audio"></div>
+          </div>
+          <div data-pane="help" class="quick-help" hidden>
+            <dl>
+              <div><dt><kbd>ZQSD</kbd> <kbd>WASD</kbd> <kbd>↑ ← ↓ →</kbd></dt><dd>Se déplacer entre les secteurs.</dd></div>
+              <div><dt><kbd>E</kbd></dt><dd>Maintenir près du poste pour réaliser une intervention.</dd></div>
+              <div><dt><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></dt><dd>Choisir une amélioration. Les armes attaquent automatiquement.</dd></div>
+              <div><dt><kbd>Échap</kbd></dt><dd>Mettre en pause, revenir à l’écran précédent ou passer un caméo.</dd></div>
+            </dl>
+            <p>Ramassez l’XP pour améliorer votre équipement. Une intervention réussie réduit l’indice de catastrophe. À 100 %, l’éclairage bascule en Blackout.</p>
+            <p>Les balises bleues signalent des machines réactives. Approchez-les pour déclencher un incident ou contournez-les. À 100 % de Meltdown, le technicien passe automatiquement en roue libre.</p>
+          </div>
+          <div data-pane="credits" class="quick-help" hidden>
+            <p>Conception, dessins d’atelier, synthèse sonore et développement par l’équipe KIMO PANIC.</p>
+            <p>Le jeu utilise Phaser, TypeScript et Vite. Les installations, les marques et les situations du jeu sont fictives.</p>
+          </div>
+        </div>
+      </section>
+      <div id="acquisition" role="status" hidden></div>
+    </main>
+  </body>
+</html>

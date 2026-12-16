@@ -1,0 +1,57 @@
+name: KIMO PANIC • Version approuvée
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: SHA complet du commit de distribution validé
+        required: true
+        type: string
+      approval:
+        description: Accord explicite du Product Owner pour la diffusion publique
+        required: true
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  package:
+    if: github.event.repository.name == 'kimo-panic' && github.ref == 'refs/heads/main' && inputs.approval && github.sha == inputs.approved_sha
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Contrôler les fichiers publics
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f site/index.html
+          test -f site/LICENSES.txt
+          test -f site/favicon.png
+          test -z "$(find site ! -type f ! -type d -print -quit)"
+          test "$(find site -type f | wc -l)" -eq 138
+          if find site -type f | grep -Ev '^site/(index\.html|favicon\.png|LICENSES\.txt|assets/(index-[A-Za-z0-9_-]+\.(js|css)|[a-z]+/[A-Za-z0-9_-]+\.(png|webp|ogg)))$'; then
+            exit 1
+          fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Publier la version validée
+        id: deployment
+        uses: actions/deploy-pages@v4
