@@ -2,8 +2,8 @@
 
 **Tout fonctionnait avant son intervention.**
 
-Jeu d'arcade de survie jouable dans un navigateur sur ordinateur. Déplacez le technicien avec ZQSD, WASD ou les flèches ; ses outils attaquent automatiquement. Appuyez sur Échap pour mettre la partie en pause.
+[Ouvrir KIMO PANIC](https://zangouren.github.io/kimo-panic/)
 
-Les records et les réglages sont conservés dans le navigateur utilisé. Aucun compte de jeu n'est nécessaire.
+V0.7 · Competitive Update. Déplacez le technicien avec ZQSD, WASD ou les flèches. Ses outils attaquent automatiquement. Appuyez sur Échap pour mettre la partie en pause.
 
-Version : V0.6 First Shift.
+Le classement est facultatif. Pour y participer, choisissez un pseudonyme et activez les parties classées depuis le menu Classements. Les records locaux restent disponibles dans le navigateur.

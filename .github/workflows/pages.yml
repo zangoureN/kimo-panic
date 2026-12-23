@@ -35,8 +35,19 @@ jobs:
           test -f site/LICENSES.txt
           test -f site/favicon.png
           test -z "$(find site ! -type f ! -type d -print -quit)"
-          test "$(find site -type f | wc -l)" -eq 138
-          if find site -type f | grep -Ev '^site/(index\.html|favicon\.png|LICENSES\.txt|assets/(index-[A-Za-z0-9_-]+\.(js|css)|[a-z]+/[A-Za-z0-9_-]+\.(png|webp|ogg)))$'; then
+          shopt -s nullglob
+          main=(site/assets/index-*.js)
+          remote=(site/assets/remoteScores-*.js)
+          test "${#main[@]}" -eq 1
+          test "${#remote[@]}" -le 1
+          ! grep -Fq 'RECETTE SUPABASE' "${main[0]}" || exit 1
+          if [[ ${#remote[@]} == 1 ]]; then
+            grep -Fq -- "$(basename "${remote[0]}")" "${main[0]}"
+          else
+            ! grep -Fq 'remoteScores-' "${main[0]}" || exit 1
+          fi
+          test "$(find site -type f | wc -l)" -eq "$((138 + ${#remote[@]}))"
+          if find site -type f | grep -Ev '^site/(index\.html|favicon\.png|LICENSES\.txt|assets/(index-[A-Za-z0-9_-]+\.(js|css)|remoteScores-[A-Za-z0-9_-]+\.js|[a-z]+/[A-Za-z0-9_-]+\.(png|webp|ogg)))$'; then
             exit 1
           fi
       - uses: actions/upload-pages-artifact@v4

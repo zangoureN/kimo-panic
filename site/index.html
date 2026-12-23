@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#111b22">
     <link rel="icon" type="image/png" href="./favicon.png">
     <title>KIMO PANIC</title>
-    <script type="module" crossorigin src="./assets/index-z2pZ3fPZ.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-LzQj2utM.css">
+    <script type="module" crossorigin src="./assets/index-B_1O-LNe.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bt3KZPOa.css">
   </head>
   <body>
     <main id="stage" aria-label="KIMO PANIC">
@@ -19,6 +19,7 @@
           <p id="menu-slogan" class="slogan">Tout fonctionnait avant son intervention.</p>
           <div class="menu-actions">
             <button id="play" class="primary" type="button" disabled><span aria-hidden="true">▶</span> Jouer</button>
+            <button id="open-rankings" class="secondary" type="button">Classements</button>
             <button id="open-collection" class="secondary" type="button" disabled>Succès et anecdotes</button>
           </div>
           <nav class="menu-tools" aria-label="Informations et réglages">
@@ -33,7 +34,7 @@
             <button type="button" class="secondary" data-cameos aria-pressed="true">Caméos</button>
           </div>
         </div>
-        <div class="controls"><span class="release">V0.6 · First Shift</span><kbd>ZQSD</kbd> <kbd>WASD</kbd> <kbd>↑ ← ↓ →</kbd> Se déplacer <span>·</span> <kbd>E</kbd> Intervention <span>·</span> Attaque automatique</div>
+        <div class="controls"><span class="release">V0.7 · Competitive Update</span><kbd>ZQSD</kbd> <kbd>WASD</kbd> <kbd>↑ ← ↓ →</kbd> Se déplacer <span>·</span> <kbd>E</kbd> Intervention <span>·</span> Attaque automatique</div>
       </section>
       <section id="facility-select" class="screen overlay" role="dialog" aria-modal="true" aria-labelledby="facility-title" hidden>
         <div class="panel facility-panel">
@@ -108,6 +109,25 @@
           <div id="upgrade-options" class="upgrade-options"></div>
         </div>
       </section>
+      <dialog id="rankings" aria-labelledby="rank-title">
+        <header><span id="rank-mode"></span><h2 id="rank-title">Classements</h2><button id="close-rankings" class="secondary" type="button">Fermer ×</button></header>
+        <form id="rank-form">
+          <input required id="rank-nick" aria-label="Pseudonyme" placeholder="Pseudo" maxlength="16" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{2,15}" title="3 à 16 lettres sans accent, chiffres, _ ou tiret. Commencer par une lettre ou un chiffre.">
+          <label><input id="rank-opt" type="checkbox"> Classer mes prochaines parties</label>
+          <button type="submit" class="primary">Enregistrer</button>
+        </form>
+        <small>3 à 16 caractères · lettres sans accent, chiffres, tiret ou _ · Choisis un pseudo public sans nom réel.</small>
+        <div class="rank-filters">
+          <select id="rank-map" aria-label="Installation"><option value="industrial">Industrial Chaos</option><option value="factory">KIMO Factory</option></select>
+          <select id="rank-period" aria-label="Classement"><option value="all">Général</option><option value="week">Hebdomadaire</option><option value="me">Mes performances</option></select>
+          <strong id="rank-me"></strong>
+        </div>
+        <div id="rank-status" role="status"></div>
+        <div class="rank-scroll" tabindex="0">
+          <table><thead><tr><th>Rang</th><th>Pseudo</th><th>Score</th><th>Survie</th><th>Niv.</th><th>KIMO</th></tr></thead><tbody id="rank-body"></tbody></table>
+        </div>
+        <small>TOP 50 · Meilleur score par joueur · Semaine du lundi au dimanche UTC</small>
+      </dialog>
       <section id="result" class="screen overlay" role="dialog" aria-modal="true" aria-labelledby="result-title" hidden>
         <div class="panel report">
           <p class="plate"><i class="lamp"></i> INTERVENTION INTERROMPUE</p>
@@ -124,6 +144,7 @@
             <div><dt>Niveau</dt><dd id="final-level">1</dd></div>
             <div><dt id="record-label">Record local</dt><dd id="final-record">0</dd></div>
           </dl>
+          <p id="rank-result" role="status"></p>
           <p id="final-bosses" class="boss-result"></p>
           <p id="report-achievements"></p>
           </div>
